@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>教檢・教甄護眼筆記本</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Noto Sans TC 與 Inter 字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. 護眼主題變數（日間預設 / 夜間深炭灰）
+       ========================================================================== */
+    :root {
+      --bg-page: #FAF7F0;
+      --bg-card: #FFFFFF;
+      --bg-soft: #EFECE4;
+      --bg-soft-hover: #E5E0D5;
+      --border-color: #E6DFD3;
+      --accent: #0E6E61;
+      --accent-hover: #0A574D;
+      --accent-soft: #E6F2F0;
+      --text-main: #1E2926;
+      --text-muted: #636E6B;
+      --mark-bg: #FDE68A;
+      --mark-text: #1E2926;
+      --danger: #C53030;
+      --danger-soft: #FEE2E2;
+      --base-font-size: 16px;
+    }
+
+    html.dark {
+      --bg-page: #161B19;
+      --bg-card: #202725;
+      --bg-soft: #2A3330;
+      --bg-soft-hover: #35403D;
+      --border-color: #323D3A;
+      --accent: #1F9D8B;
+      --accent-hover: #25B39F;
+      --accent-soft: #17332F;
+      --text-main: #E5ECE9;
+      --text-muted: #9BA8A4;
+      --mark-bg: #854D0E;
+      --mark-text: #FEF9C3;
+      --danger: #F87171;
+      --danger-soft: #3F1D1D;
+    }
+
+    html {
+      font-size: var(--base-font-size);
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      min-height: 100vh;
+    }
+
+    /* 共用元件主題樣式 */
+    .theme-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+    }
+    .theme-soft {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-color);
+    }
+    .theme-soft-btn {
+      background-color: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      transition: all 0.15s ease;
+    }
+    .theme-soft-btn:hover {
+      background-color: var(--bg-soft-hover);
+    }
+    .theme-accent-btn {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      transition: all 0.15s ease;
+    }
+    .theme-accent-btn:hover {
+      background-color: var(--accent-hover);
+    }
+    .theme-muted {
+      color: var(--text-muted);
+    }
+    .theme-border {
+      border-color: var(--border-color);
+    }
+
+    /* 搜尋關鍵字高亮 */
+    mark.search-hl {
+      background-color: var(--mark-bg);
+      color: var(--mark-text);
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* 隱藏水平捲軸但保留滑動功能 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* ==========================================================================
+       2. Markdown 閱讀區排版樣式
+       ========================================================================== */
+    .md-content {
+      line-height: 1.8;
+      word-break: break-word;
+    }
+    .md-content h1 {
+      font-size: 1.65em;
+      font-weight: 700;
+      margin: 1.2em 0 0.6em;
+      padding-bottom: 0.35em;
+      border-bottom: 2px solid var(--border-color);
+      color: var(--accent);
+    }
+    .md-content h2 {
+      font-size: 1.35em;
+      font-weight: 700;
+      margin: 1.25em 0 0.5em;
+      padding-left: 0.6em;
+      border-left: 4px solid var(--accent);
+    }
+    .md-content h3 {
+      font-size: 1.15em;
+      font-weight: 600;
+      margin: 1em 0 0.4em;
+    }
+    .md-content p {
+      margin: 0.7em 0;
+    }
+    .md-content ul {
+      list-style-type: disc;
+      padding-left: 1.6em;
+      margin: 0.6em 0;
+    }
+    .md-content ol {
+      list-style-type: decimal;
+      padding-left: 1.6em;
+      margin: 0.6em 0;
+    }
+    .md-content li {
+      margin: 0.3em 0;
+    }
+    .md-content blockquote {
+      border-left: 4px solid var(--accent);
+      background-color: var(--bg-soft);
+      padding: 0.75em 1em;
+      margin: 0.9em 0;
+      border-radius: 0 0.75rem 0.75rem 0;
+      color: var(--text-muted);
+    }
+    .md-content code {
+      background-color: var(--bg-soft);
+      padding: 0.15em 0.4em;
+      border-radius: 0.35rem;
+      font-size: 0.9em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .md-content pre {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-color);
+      padding: 1em;
+      border-radius: 0.75rem;
+      overflow-x: auto;
+      margin: 1em 0;
+    }
+    .md-content pre code {
+      background: transparent;
+      padding: 0;
+    }
+    .md-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1em 0;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+    }
+    .md-content th, .md-content td {
+      border: 1px solid var(--border-color);
+      padding: 0.55em 0.8em;
+      text-align: left;
+    }
+    .md-content th {
+      background-color: var(--bg-soft);
+      font-weight: 600;
+    }
+    .md-content a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .md-content hr {
+      border: 0;
+      border-top: 1px solid var(--border-color);
+      margin: 1.5em 0;
+    }
+
+    /* ==========================================================================
+       3. 列印友善樣式（強制白底黑字、隱藏介面元件、A4 緊湊排版）
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4;
+        margin: 1.5cm;
+      }
+      html, body, html.dark, html.dark body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 11pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-container {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #FFFFFF !important;
+        max-width: 100% !important;
+      }
+      .md-content, .md-content * {
+        color: #000000 !important;
+        background: transparent !important;
+      }
+      .md-content h1, .md-content h2 {
+        border-color: #333333 !important;
+        page-break-after: avoid;
+      }
+      .md-content table, .md-content th, .md-content td {
+        border: 1px solid #444444 !important;
+      }
+      .md-content blockquote {
+        border-left: 3px solid #444444 !important;
+        padding-left: 10px !important;
+      }
+      mark.search-hl {
+        background: transparent !important;
+        text-decoration: underline !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- ========================================================================
+       主容器
+       ======================================================================== -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7">
+
+    <!-- ==================== 頂部導覽列 ==================== -->
+    <header class="no-print flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b theme-border">
+      <!-- 左側：Logo 與可點擊修改的網站標題 -->
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 shadow-sm" style="background-color: var(--accent); color: #fff;">
+          📚
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 group cursor-pointer" onclick="openSiteInfoModal()" title="點擊修改網站標題與副標題">
+            <h1 id="siteTitleEl" class="text-xl sm:text-2xl font-bold tracking-tight truncate">教檢・教甄護眼筆記本</h1>
+            <span class="text-xs opacity-50 group-hover:opacity-100 transition-opacity">✏️</span>
+          </div>
+          <p id="siteSubtitleEl" class="text-xs sm:text-sm theme-muted truncate cursor-pointer" onclick="openSiteInfoModal()">三層自訂分類・隨點隨複習・雲端同步</p>
+        </div>
+      </div>
+
+      <!-- 右側：字體大小、夜間模式、雲端同步 -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <!-- 字體大小膠囊群組 -->
+        <div class="theme-soft rounded-full p-1 inline-flex items-center text-xs sm:text-sm" role="group" aria-label="字體大小切換">
+          <button onclick="setFontSize('sm')" data-size="sm" class="font-size-btn px-2.5 py-1 rounded-full font-medium transition-all">小</button>
+          <button onclick="setFontSize('md')" data-size="md" class="font-size-btn px-2.5 py-1 rounded-full font-medium transition-all">中</button>
+          <button onclick="setFontSize('lg')" data-size="lg" class="font-size-btn px-2.5 py-1 rounded-full font-medium transition-all">大</button>
+          <button onclick="setFontSize('xl')" data-size="xl" class="font-size-btn px-2.5 py-1 rounded-full font-medium transition-all">特大</button>
+        </div>
+
+        <!-- 夜間 / 日間模式切換 -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" class="theme-soft-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1.5">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">夜間</span>
+        </button>
+
+        <!-- 雲端同步與備份按鈕 -->
+        <button onclick="openCloudModal('settings')" class="theme-soft-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-2">
+          <span id="syncDot" class="w-2.5 h-2.5 rounded-full bg-gray-400 inline-block"></span>
+          <span>☁️ 雲端同步</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         視圖 A：清單總覽視圖（第一層 + 搜尋 + 第二層 + 第三層卡片）
+         ====================================================================== -->
+    <main id="listView" class="no-print mt-5 space-y-5">
+
+      <!-- 【第一層：筆記本切換列】 -->
+      <section aria-label="第一層：筆記本切換">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider theme-muted">第一層・筆記本</span>
+          <button onclick="openNotebookManagerModal()" class="text-xs theme-muted hover:underline">⚙️ 管理筆記本</button>
+        </div>
+        <div id="notebookTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+      </section>
+
+      <!-- 【站內全文檢索列】 -->
+      <section aria-label="站內全文檢索" class="space-y-2.5">
+        <div class="relative flex items-center">
+          <span class="absolute left-4 text-lg theme-muted pointer-events-none">🔍</span>
+          <input
+            id="searchInput"
+            type="text"
+            oninput="handleSearchInput()"
+            placeholder="搜尋科目、筆記標題或內文關鍵字（如：心理學、輔導、法規、UbD...）"
+            class="w-full theme-soft rounded-2xl pl-11 pr-11 py-3.5 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-600/40 transition-all"
+          />
+          <button
+            id="clearSearchBtn"
+            onclick="clearSearch()"
+            class="hidden absolute right-3.5 w-7 h-7 rounded-full theme-soft-btn flex items-center justify-center text-xs"
+            title="清除搜尋"
+          >✕</button>
+        </div>
+
+        <!-- 搜尋範圍切換 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <div class="inline-flex items-center gap-1.5 theme-muted">
+            <span>搜尋範圍：</span>
+            <label class="inline-flex items-center gap-1 cursor-pointer px-2.5 py-1 rounded-full theme-soft-btn">
+              <input type="radio" name="searchScope" value="current" checked onchange="handleSearchInput()" class="accent-emerald-700">
+              <span>目前筆記本</span>
+            </label>
+            <label class="inline-flex items-center gap-1 cursor-pointer px-2.5 py-1 rounded-full theme-soft-btn">
+              <input type="radio" name="searchScope" value="all" onchange="handleSearchInput()" class="accent-emerald-700">
+              <span>全部筆記本</span>
+            </label>
+          </div>
+          <div id="searchStatusText" class="theme-muted hidden"></div>
+        </div>
+      </section>
+
+      <!-- 【第二層：自訂分類標籤列】 -->
+      <section id="categorySection" aria-label="第二層：自訂分類">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider theme-muted">第二層・自訂分類</span>
+          <button onclick="openCategoryManagerModal()" class="text-xs theme-muted hover:underline">⚙️ 管理分類</button>
+        </div>
+        <div id="categoryPills" class="flex flex-wrap items-center gap-2">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+      </section>
+
+      <!-- 【第三層：筆記清單區】 -->
+      <section aria-label="第三層：筆記清單" class="pt-2">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <h2 id="notesListHeading" class="text-base sm:text-lg font-bold">筆記清單</h2>
+            <span id="notesCountBadge" class="text-xs px-2.5 py-0.5 rounded-full theme-soft theme-muted font-medium">0 篇</span>
+          </div>
+          <button onclick="openEditor(null)" class="theme-accent-btn px-4 py-2 rounded-full text-sm font-semibold shadow-sm inline-flex items-center gap-1.5">
+            <span>＋</span>
+            <span>新增筆記</span>
+          </button>
+        </div>
+
+        <!-- 筆記卡片網格 -->
+        <div id="notesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+
+        <!-- 空狀態提示 -->
+        <div id="emptyState" class="hidden theme-card rounded-2xl p-10 text-center space-y-3">
+          <div class="text-4xl">📝</div>
+          <p id="emptyStateTitle" class="font-semibold text-base">目前還沒有筆記</p>
+          <p id="emptyStateDesc" class="text-sm theme-muted">點擊右上角的「＋ 新增筆記」，開始建立你的專屬複習資料庫！</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================================================================
+         視圖 B：筆記閱讀模式
+         ====================================================================== -->
+    <article id="readView" class="hidden mt-5 space-y-4">
+      <!-- 閱讀工具列（列印時隱藏） -->
+      <div class="no-print flex flex-wrap items-center justify-between gap-2.5">
+        <button onclick="backToList()" class="theme-soft-btn px-4 py-2 rounded-full text-sm font-medium inline-flex items-center gap-1.5">
+          <span>←</span>
+          <span>返回列表</span>
+        </button>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="prevNoteBtn" onclick="navigateSiblingNote(-1)" class="theme-soft-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium disabled:opacity-40" title="同分類上一篇">‹ 上一篇</button>
+          <button id="nextNoteBtn" onclick="navigateSiblingNote(1)" class="theme-soft-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium disabled:opacity-40" title="同分類下一篇">下一篇 ›</button>
+          <button onclick="window.print()" class="theme-soft-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1">
+            <span>🖨️</span>
+            <span>列印筆記</span>
+          </button>
+          <button onclick="openEditor(state.activeNoteId)" class="theme-accent-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-1">
+            <span>✏️</span>
+            <span>編輯筆記</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 筆記本文卡片 -->
+      <div class="theme-card print-only-container rounded-3xl p-6 sm:p-9 shadow-sm">
+        <!-- 麵包屑與更新時間 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm theme-muted mb-3">
+          <div id="readBreadcrumb" class="flex items-center gap-1.5 font-medium"></div>
+          <div id="readUpdatedAt"></div>
+        </div>
+
+        <!-- 筆記大標題 -->
+        <h1 id="readTitle" class="text-2xl sm:text-3xl font-bold leading-snug mb-5 pb-4 border-b theme-border"></h1>
+
+        <!-- 自動生成目錄（TOC） -->
+        <div id="readTocBox" class="hidden no-print theme-soft rounded-2xl p-4 mb-6">
+          <div class="text-xs font-bold uppercase tracking-wider theme-muted mb-2">📑 本篇目錄（點擊快速跳轉）</div>
+          <ul id="readTocList" class="space-y-1 text-sm"></ul>
+        </div>
+
+        <!-- Markdown 渲染內容 -->
+        <div id="readContent" class="md-content"></div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         視圖 C：筆記編輯 / 新增模式
+         ====================================================================== -->
+    <section id="editView" class="hidden no-print mt-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button onclick="cancelEditor()" class="theme-soft-btn px-4 py-2 rounded-full text-sm font-medium">
+          ← 取消返回
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="saveNoteFromEditor()" class="theme-accent-btn px-5 py-2 rounded-full text-sm font-semibold shadow-sm inline-flex items-center gap-1.5">
+            <span>💾</span>
+            <span>儲存筆記</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="theme-card rounded-3xl p-5 sm:p-7 space-y-4 shadow-sm">
+        <!-- 筆記標題 -->
+        <div>
+          <label class="block text-xs font-semibold theme-muted mb-1.5">筆記標題</label>
+          <input
+            id="editTitle"
+            type="text"
+            placeholder="輸入清晰的筆記標題..."
+            class="w-full theme-soft rounded-xl px-4 py-2.5 text-base font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600/40"
+          />
+        </div>
+
+        <!-- 所屬第一層筆記本 & 第二層分類 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold theme-muted mb-1.5">第一層・所屬筆記本</label>
+            <select id="editNotebookSelect" onchange="populateEditCategorySelect()" class="w-full theme-soft rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/40"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold theme-muted mb-1.5">第二層・所屬分類</label>
+            <select id="editCategorySelect" class="w-full theme-soft rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/40"></select>
+          </div>
+        </div>
+
+        <!-- 編輯 / 預覽分頁切換 + Markdown 快捷工具列 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t theme-border">
+          <div class="inline-flex rounded-full theme-soft p-1 text-xs font-medium">
+            <button id="tabEditBtn" onclick="switchEditorTab('write')" class="px-3.5 py-1 rounded-full theme-accent-btn">✏️ 編輯內容</button>
+            <button id="tabPreviewBtn" onclick="switchEditorTab('preview')" class="px-3.5 py-1 rounded-full">👁️ 即時預覽</button>
+          </div>
+
+          <div id="mdToolbar" class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button type="button" onclick="insertMd('**', '**')" class="theme-soft-btn px-2.5 py-1 rounded-lg font-bold" title="粗體">B</button>
+            <button type="button" onclick="insertMd('## ', '')" class="theme-soft-btn px-2.5 py-1 rounded-lg font-semibold" title="中標題 H2">H2</button>
+            <button type="button" onclick="insertMd('### ', '')" class="theme-soft-btn px-2.5 py-1 rounded-lg font-semibold" title="小標題 H3">H3</button>
+            <button type="button" onclick="insertMd('- ', '')" class="theme-soft-btn px-2.5 py-1 rounded-lg" title="項目符號">• 清單</button>
+            <button type="button" onclick="insertMd('> ', '')" class="theme-soft-btn px-2.5 py-1 rounded-lg" title="引言區塊">❝ 引言</button>
+            <button type="button" onclick="insertMd('[連結文字](https://)', '')" class="theme-soft-btn px-2.5 py-1 rounded-lg" title="超連結">🔗 連結</button>
+            <button type="button" onclick="insertTableTemplate()" class="theme-soft-btn px-2.5 py-1 rounded-lg" title="插入表格範本">▦ 表格</button>
+          </div>
+        </div>
+
+        <!-- 內容輸入區 -->
+        <textarea
+          id="editContent"
+          rows="14"
+          placeholder="支援 Markdown 語法（# 標題、**粗體**、- 清單、> 引言、表格），也可直接貼上純文字..."
+          class="w-full theme-soft rounded-2xl p-4 text-sm sm:text-base leading-relaxed font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600/40"
+        ></textarea>
+
+        <!-- 即時預覽區 -->
+        <div id="editPreviewBox" class="hidden theme-soft rounded-2xl p-5 min-h-[280px] md-content"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ========================================================================
+       彈窗 1：雲端同步與備份中心（Google Apps Script + 本機 JSON）
+       ======================================================================== -->
+  <div id="cloudModal" class="hidden no-print fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="theme-card rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-xl overflow-hidden">
+      <!-- 標題列 -->
+      <div class="flex items-center justify-between px-6 py-4 border-b theme-border">
+        <h3 class="text-lg font-bold flex items-center gap-2">☁️ 雲端同步與備份中心</h3>
+        <button onclick="closeModal('cloudModal')" class="w-8 h-8 rounded-full theme-soft-btn flex items-center justify-center text-sm">✕</button>
+      </div>
+
+      <!-- 分頁標籤 -->
+      <div class="flex gap-1.5 px-6 pt-4 border-b theme-border text-xs sm:text-sm overflow-x-auto no-scrollbar">
+        <button onclick="switchCloudTab('settings')" id="cloudTabSettings" class="px-4 py-2 rounded-t-xl font-semibold border-b-2 transition-all">1. 雲端同步設定</button>
+        <button onclick="switchCloudTab('gas')" id="cloudTabGas" class="px-4 py-2 rounded-t-xl font-semibold border-b-2 transition-all">2. GAS 腳本程式碼</button>
+        <button onclick="switchCloudTab('backup')" id="cloudTabBackup" class="px-4 py-2 rounded-t-xl font-semibold border-b-2 transition-all">3. 本機備份 (JSON)</button>
+      </div>
+
+      <!-- 內容捲動區 -->
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <!-- 分頁 1：雲端同步設定 -->
+        <div id="cloudPanelSettings" class="space-y-4">
+          <div class="theme-soft rounded-2xl p-4 text-xs sm:text-sm leading-relaxed">
+            透過 <strong>Google Apps Script</strong> 將筆記自動存進你個人的 Google 試算表，完全免費且資料完全掌握在自己手中，電腦編輯完、手機打開網頁即可同步複習。
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold theme-muted mb-1.5">Google Apps Script 網頁應用程式網址（Web App URL）</label>
+            <input
+              id="gasUrlInput"
+              type="url"
+              placeholder="https://script.google.com/macros/s/....../exec"
+              class="w-full theme-soft rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/40"
+            />
+          </div>
+
+          <label class="flex items-center gap-2.5 cursor-pointer text-sm">
+            <input id="autoSyncCheckbox" type="checkbox" checked class="w-4 h-4 accent-emerald-700 rounded">
+            <span>儲存筆記或修改分類時，自動上傳同步至雲端</span>
+          </label>
+
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <button onclick="saveCloudSettings()" class="theme-accent-btn px-4 py-2 rounded-full text-sm font-semibold">💾 儲存設定</button>
+            <button onclick="testCloudConnection()" class="theme-soft-btn px-4 py-2 rounded-full text-sm font-medium">🔄 測試連線</button>
+            <button onclick="syncToCloud(true)" class="theme-soft-btn px-4 py-2 rounded-full text-sm font-medium">⬆️ 立即備份到雲端</button>
+            <button onclick="confirmLoadFromCloud()" class="theme-soft-btn px-4 py-2 rounded-full text-sm font-medium">⬇️ 從雲端載入（覆蓋本機）</button>
+          </div>
+
+          <div id="cloudLastSyncInfo" class="text-xs theme-muted pt-1"></div>
+        </div>
+
+        <!-- 分頁 2：GAS 腳本程式碼 -->
+        <div id="cloudPanelGas" class="hidden space-y-4">
+          <div class="theme-soft rounded-2xl p-4 text-xs sm:text-sm space-y-1.5">
+            <p class="font-bold">📌 4 步驟快速啟用 Google 試算表雲端資料庫：</p>
+            <ol class="list-decimal pl-5 space-y-1 theme-muted">
+              <li>在 Google 雲端硬碟建立一份新的 <strong>Google 試算表</strong>（檔名自訂，例如「護眼筆記資料庫」）。</li>
+              <li>點選上方選單 <strong>「擴充功能」→「Apps Script」</strong>，清空編輯器內原本的程式碼。</li>
+              <li>點擊下方「一鍵複製程式碼」並貼上，按 Ctrl+S 儲存。</li>
+              <li>點擊右上角 <strong>「部署」→「新增部署作業」</strong>，類型選「網頁應用程式」，執行身分選「我」，誰可以存取選「<strong>所有人</strong>」，完成後複製產生的網址貼回「1. 雲端同步設定」即可！</li>
+            </ol>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold theme-muted">Apps Script 完整程式碼（內建自動分塊，突破單格 5 萬字限制）</span>
+            <button onclick="copyGasCode()" class="theme-accent-btn px-3.5 py-1.5 rounded-full text-xs font-semibold">📋 一鍵複製程式碼</button>
+          </div>
+
+          <pre id="gasCodeBlock" class="theme-soft rounded-2xl p-4 text-xs font-mono overflow-x-auto max-h-64 leading-relaxed"></pre>
+        </div>
+
+        <!-- 分頁 3：本機備份 -->
+        <div id="cloudPanelBackup" class="hidden space-y-4">
+          <div class="theme-soft rounded-2xl p-4 text-xs sm:text-sm leading-relaxed">
+            即使沒有連線網路，你也可以隨時將所有筆記本、分類與筆記匯出成單一 <code>.json</code> 檔案保存於電腦或雲端硬碟，作為離線雙重保險。
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <button onclick="exportJsonBackup()" class="theme-accent-btn px-4 py-2.5 rounded-full text-sm font-semibold">📥 匯出 JSON 備份檔</button>
+            <label class="theme-soft-btn px-4 py-2.5 rounded-full text-sm font-medium cursor-pointer inline-flex items-center gap-1.5">
+              <span>📤 匯入 JSON 還原</span>
+              <input id="importJsonInput" type="file" accept=".json" onchange="importJsonBackup(event)" class="hidden">
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       彈窗 2：管理筆記本 / 管理分類 / 修改網站標題（共用動態彈窗）
+       ======================================================================== -->
+  <div id="genericModal" class="hidden no-print fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="theme-card rounded-3xl max-w-md w-full max-h-[85vh] flex flex-col shadow-xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b theme-border">
+        <h3 id="genericModalTitle" class="text-base font-bold">管理</h3>
+        <button onclick="closeModal('genericModal')" class="w-8 h-8 rounded-full theme-soft-btn flex items-center justify-center text-sm">✕</button>
+      </div>
+      <div id="genericModalBody" class="p-6 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       彈窗 3：防呆確認彈窗（取代瀏覽器原生 confirm）
+       ======================================================================== -->
+  <div id="confirmModal" class="hidden no-print fixed inset-0 z-[60] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="theme-card rounded-3xl max-w-sm w-full p-6 shadow-xl space-y-4">
+      <h3 id="confirmTitle" class="text-base font-bold">確認操作</h3>
+      <p id="confirmMessage" class="text-sm theme-muted leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeConfirm(false)" class="theme-soft-btn px-4 py-2 rounded-full text-sm font-medium">取消</button>
+        <button id="confirmOkBtn" onclick="closeConfirm(true)" class="px-4 py-2 rounded-full text-sm font-semibold text-white" style="background-color: var(--danger);">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 通知提示 -->
+  <div id="toastContainer" class="no-print fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ========================================================================
+       JavaScript 核心邏輯
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       1. 常數與預設示範資料
+       ======================================================================== */
+    const STORAGE_KEY = 'eyecare_notes_db_v1';
+    const PREF_KEY = 'eyecare_notes_pref_v1';
+
+    const FONT_SIZES = { sm: '14px', md: '16px', lg: '19px', xl: '22px' };
+
+    // Google Apps Script 腳本程式碼（支援自動分塊寫入與合併讀取）
+    const GAS_SCRIPT_CODE = `// 個人護眼筆記系統 - Google 試算表雲端資料庫 (GAS)
+// 自動建立 NoteDB 工作表，並以每格 45,000 字自動分塊，突破單格 50,000 字上限
+
+const SHEET_NAME = 'NoteDB';
+const CHUNK_SIZE = 45000;
+
+function getOrCreateSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+  }
+  return sheet;
+}
+
+// 讀取雲端資料 (GET)
+function doGet(e) {
+  try {
+    const sheet = getOrCreateSheet();
+    const lastRow = sheet.getLastRow();
+    if (lastRow === 0) {
+      return ContentService.createTextOutput(JSON.stringify({ status: 'empty' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    const values = sheet.getRange(1, 1, lastRow, 1).getValues();
+    const jsonStr = values.map(row => row[0]).join('');
+    return ContentService.createTextOutput(jsonStr)
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+// 寫入雲端資料 (POST)
+function doPost(e) {
+  try {
+    const sheet = getOrCreateSheet();
+    const rawData = e.postData.contents;
+    // 驗證 JSON 格式
+    JSON.parse(rawData);
+
+    // 清空舊資料並自動分塊寫入 A1:A...
+    sheet.clearContents();
+    const chunks = [];
+    for (let i = 0; i < rawData.length; i += CHUNK_SIZE) {
+      chunks.push([rawData.substring(i, i + CHUNK_SIZE)]);
+    }
+    if (chunks.length > 0) {
+      sheet.getRange(1, 1, chunks.length, 1).setValues(chunks);
+    }
+    return ContentService.createTextOutput(JSON.stringify({ status: 'ok', chunks: chunks.length }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+
+    // 初次開啟時的預設示範資料庫
+    function createDefaultData() {
+      const now = new Date().toISOString();
+      return {
+        siteTitle: '教檢・教甄護眼筆記本',
+        siteSubtitle: '三層自訂分類・隨點隨複習・雲端同步',
+        updatedAt: now,
+        notebooks: [
+          {
+            id: 'nb_exam1',
+            name: '教檢筆記',
+            categories: [
+              { id: 'cat_c1', name: '一、國文' },
+              { id: 'cat_c2', name: '二、教育理念' },
+              { id: 'cat_c3', name: '三、課程教學' },
+              { id: 'cat_c4', name: '四、發展輔導' }
+            ],
+            notes: [
+              {
+                id: 'note_demo1',
+                categoryId: 'cat_c3',
+                title: 'UbD 重理解的課程設計（逆向設計）',
+                content: `# UbD 逆向設計核心概念\n\n由 **Wiggins & McTighe** 提出，強調「以終為始」，先確立學生應達成的理解目標，再設計評量證據，最後才規劃教學活動。\n\n## 三大設計階段\n1. **階段一：確認期望的學習結果**（大概念 Big Ideas、核心問題 Essential Questions）\n2. **階段二：決定可接受的評量證據**（實作任務 GRASPS、多元評量）\n3. **階段三：規劃學習經驗與教學活動**（WHERETO 原則）\n\n## 理解的六個面向\n| 面向 | 說明 |\n| :--- | :--- |\n| 說明 (Explanation) | 能用自己的話解釋概念與原理 |\n| 詮釋 (Interpretation) | 能賦予資料或故事意義 |\n| 應用 (Application) | 能在新情境中有效運用所學 |\n| 觀點 (Perspective) | 能看見多元立場與批判思考 |\n| 同理心 (Empathy) | 能設身處地理解他人感受 |\n| 自我認識 (Self-Knowledge) | 具備後設認知，覺察自身盲點 |\n\n> **考題記憶口訣**：逆向設計不從「活動」出發，而是先問「學生要帶走什麼持久理解？」`,
+                updatedAt: now
+              },
+              {
+                id: 'note_demo2',
+                categoryId: 'cat_c4',
+                title: '輔導與諮商：個人中心學派（Carl Rogers）',
+                content: `# 個人中心治療重點整理\n\n由人本心理學家 **Carl Rogers** 創立，深信人具有**自我實現傾向（Self-actualizing tendency）**，只要提供安全接納的環境，當事人便能自我成長。\n\n## 諮商師的三個核心態度\n- **真誠一致（Congruence / Genuineness）**：表裡如一，不戴專業面具。\n- **無條件正向關懷（Unconditional Positive Regard）**：接納當事人這個人，不附加價值條件。\n- **同理心（Empathy）**：進入當事人的主觀世界，準確理解並反映其感受。\n\n> 補充：在學校輔導中，同理心常搭配「情感反映」與「簡述語意」技巧使用。`,
+                updatedAt: now
+              }
+            ]
+          },
+          {
+            id: 'nb_exam2',
+            name: '教甄筆記',
+            categories: [
+              { id: 'cat_t1', name: '專業科目' },
+              { id: 'cat_t2', name: '教育專業' },
+              { id: 'cat_t3', name: '試教與口試' }
+            ],
+            notes: [
+              {
+                id: 'note_demo3',
+                categoryId: 'cat_t3',
+                title: '教甄口試必考：班級經營與親師溝通策略',
+                content: `# 親師溝通三明治法則\n\n面對家長質疑或衝突時，保持冷靜與專業同理，運用**三明治溝通法**：\n\n## 實務步驟\n1. **先肯定**：具體說出學生近期在班上的正向表現或特質。\n2. **談問題**：客觀陳述事實（不貼標籤），並提出具體的協助方案。\n3. **給期待**：表達與家長站在同一陣線，共同陪伴孩子進步的願景。\n\n### 口試加分關鍵字\n- 差異化教學、正向管教、修復式正義、親師生三贏`,
+                updatedAt: now
+              }
+            ]
+          }
+        ]
+      };
+    }
+
+    /* ========================================================================
+       2. 應用程式狀態
+       ======================================================================== */
+    let db = null;
+    let prefs = {
+      theme: 'light',
+      fontSize: 'md',
+      gasUrl: '',
+      autoSync: true,
+      lastSyncAt: ''
+    };
+
+    const state = {
+      activeNotebookId: null,
+      activeCategoryId: 'ALL',
+      activeNoteId: null,
+      editingNoteId: null,
+      searchQuery: '',
+      searchScope: 'current', // 'current' | 'all'
+      syncStatus: 'idle'      // 'idle' | 'connected' | 'syncing' | 'error'
+    };
+
+    let confirmResolver = null;
+
+    /* ========================================================================
+       3. 初始化與本機儲存
+       ======================================================================== */
+    function init() {
+      loadPrefs();
+      loadDb();
+      applyTheme();
+      applyFontSize();
+      document.getElementById('gasCodeBlock').textContent = GAS_SCRIPT_CODE;
+
+      if (db.notebooks.length > 0) {
+        state.activeNotebookId = db.notebooks[0].id;
+      }
+      updateSyncStatusDot(prefs.gasUrl ? 'connected' : 'idle');
+      renderAll();
+    }
+
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem(PREF_KEY);
+        if (raw) prefs = { ...prefs, ...JSON.parse(raw) };
+      } catch (e) {
+        console.error('讀取偏好設定失敗:', e);
+      }
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
+      } catch (e) {
+        console.error('儲存偏好設定失敗:', e);
+      }
+    }
+
+    function loadDb() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.notebooks)) {
+            db = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.error('讀取資料庫失敗，載入預設資料:', e);
+      }
+      db = createDefaultData();
+      saveDb(false);
+    }
+
+    function saveDb(triggerCloud = true) {
+      db.updatedAt = new Date().toISOString();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      } catch (e) {
+        showToast('本機儲存空間不足，建議立即匯出備份！', 'error');
+      }
+      if (triggerCloud && prefs.gasUrl && prefs.autoSync) {
+        syncToCloud(false);
+      }
+    }
+
+    /* ========================================================================
+       4. 主題與字體設定
+       ======================================================================== */
+    function toggleTheme() {
+      prefs.theme = prefs.theme === 'dark' ? 'light' : 'dark';
+      savePrefs();
+      applyTheme();
+    }
+
+    function applyTheme() {
+      const isDark = prefs.theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('themeLabel').textContent = isDark ? '日間' : '夜間';
+    }
+
+    function setFontSize(sizeKey) {
+      if (!FONT_SIZES[sizeKey]) return;
+      prefs.fontSize = sizeKey;
+      savePrefs();
+      applyFontSize();
+    }
+
+    function applyFontSize() {
+      document.documentElement.style.setProperty('--base-font-size', FONT_SIZES[prefs.fontSize] || '16px');
+      document.querySelectorAll('.font-size-btn').forEach(btn => {
+        const active = btn.dataset.size === prefs.fontSize;
+        if (active) {
+          btn.style.backgroundColor = 'var(--accent)';
+          btn.style.color = '#FFFFFF';
+        } else {
+          btn.style.backgroundColor = 'transparent';
+          btn.style.color = 'var(--text-main)';
+        }
+      });
+    }
+
+    /* ========================================================================
+       5. 畫面渲染（標題、第一層、第二層、第三層）
+       ======================================================================== */
+    function renderAll() {
+      document.getElementById('siteTitleEl').textContent = db.siteTitle || '個人護眼筆記系統';
+      document.getElementById('siteSubtitleEl').textContent = db.siteSubtitle || '三層自訂分類・隨點隨複習';
+      document.title = db.siteTitle || '個人護眼筆記系統';
+
+      // 確保 activeNotebookId 有效
+      if (!db.notebooks.some(nb => nb.id === state.activeNotebookId)) {
+        state.activeNotebookId = db.notebooks.length > 0 ? db.notebooks[0].id : null;
+        state.activeCategoryId = 'ALL';
+      }
+
+      renderNotebooks();
+      renderCategories();
+      renderNotesList();
+    }
+
+    function getActiveNotebook() {
+      return db.notebooks.find(nb => nb.id === state.activeNotebookId) || null;
+    }
+
+    // 渲染第一層：筆記本分頁
+    function renderNotebooks() {
+      const container = document.getElementById('notebookTabs');
+      container.innerHTML = '';
+
+      db.notebooks.forEach(nb => {
+        const isActive = nb.id === state.activeNotebookId;
+        const btn = document.createElement('button');
+        btn.className = `shrink-0 px-4 py-2 rounded-full text-sm font-semibold inline-flex items-center gap-1.5 transition-all ${
+          isActive ? 'theme-accent-btn shadow-sm' : 'theme-soft-btn'
+        }`;
+        btn.innerHTML = `<span>📖</span><span>${escapeHtml(nb.name)}</span><span class="text-xs opacity-75">(${nb.notes.length})</span>`;
+        btn.onclick = () => {
+          state.activeNotebookId = nb.id;
+          state.activeCategoryId = 'ALL';
+          renderAll();
+        };
+        container.appendChild(btn);
+      });
+
+      // 新增筆記本按鈕
+      const addBtn = document.createElement('button');
+      addBtn.className = 'shrink-0 px-3.5 py-2 rounded-full text-sm font-medium border border-dashed theme-border theme-muted hover:opacity-80 transition-all';
+      addBtn.textContent = '＋ 新增筆記本';
+      addBtn.onclick = openAddNotebookModal;
+      container.appendChild(addBtn);
+    }
+
+    // 渲染第二層：分類膠囊列
+    function renderCategories() {
+      const container = document.getElementById('categoryPills');
+      const section = document.getElementById('categorySection');
+      container.innerHTML = '';
+
+      const nb = getActiveNotebook();
+      // 若正在進行「全部筆記本」跨本搜尋，隱藏單本分類列以減少干擾
+      if (!nb || (state.searchQuery && state.searchScope === 'all')) {
+        section.classList.add('hidden');
+        return;
+      }
+      section.classList.remove('hidden');
+
+      // 「全部」膠囊
+      const allBtn = document.createElement('button');
+      const isAll = state.activeCategoryId === 'ALL';
+      allBtn.className = `px-4 py-2 rounded-full text-sm font-semibold transition-all ${
+        isAll ? 'theme-accent-btn shadow-sm' : 'theme-soft-btn'
+      }`;
+      allBtn.textContent = '全部';
+      allBtn.onclick = () => {
+        state.activeCategoryId = 'ALL';
+        renderCategories();
+        renderNotesList();
+      };
+      container.appendChild(allBtn);
+
+      // 各自訂分類
+      nb.categories.forEach(cat => {
+        const isActive = state.activeCategoryId === cat.id;
+        const btn = document.createElement('button');
+        btn.className = `px-4 py-2 rounded-full text-sm font-semibold transition-all ${
+          isActive ? 'theme-accent-btn shadow-sm' : 'theme-soft-btn'
+        }`;
+        btn.textContent = cat.name;
+        btn.onclick = () => {
+          state.activeCategoryId = cat.id;
+          renderCategories();
+          renderNotesList();
+        };
+        container.appendChild(btn);
+      });
+
+      // 新增分類按鈕
+      const addBtn = document.createElement('button');
+      addBtn.className = 'px-3.5 py-2 rounded-full text-sm font-medium border border-dashed theme-border theme-muted hover:opacity-80 transition-all';
+      addBtn.textContent = '＋ 新增分類';
+      addBtn.onclick = openAddCategoryModal;
+      container.appendChild(addBtn);
+    }
+
+    // 搜尋事件處理
+    function handleSearchInput() {
+      const input = document.getElementById('searchInput');
+      state.searchQuery = input.value.trim();
+      const scopeEl = document.querySelector('input[name="searchScope"]:checked');
+      state.searchScope = scopeEl ? scopeEl.value : 'current';
+
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.searchQuery);
+      renderCategories();
+      renderNotesList();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      state.searchQuery = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderCategories();
+      renderNotesList();
+    }
+
+    // 取得篩選後的筆記清單（支援全文檢索與跨本檢索）
+    function getFilteredNotes() {
+      const q = state.searchQuery.toLowerCase();
+      const results = [];
+
+      const targetNotebooks = (q && state.searchScope === 'all')
+        ? db.notebooks
+        : (getActiveNotebook() ? [getActiveNotebook()] : []);
+
+      targetNotebooks.forEach(nb => {
+        const catMap = {};
+        nb.categories.forEach(c => { catMap[c.id] = c.name; });
+
+        nb.notes.forEach(note => {
+          // 若無跨本搜尋，則套用第二層分類篩選
+          if (!(q && state.searchScope === 'all') && state.activeCategoryId !== 'ALL') {
+            if (note.categoryId !== state.activeCategoryId) return;
+          }
+
+          const catName = catMap[note.categoryId] || '未分類';
+          const plainText = stripMarkdown(note.content || '');
+
+          if (!q) {
+            results.push({ note, notebook: nb, catName, snippetHtml: escapeHtml(plainText.slice(0, 85)) + (plainText.length > 85 ? '...' : '') });
+          } else {
+            const inTitle = note.title.toLowerCase().includes(q);
+            const inCat = catName.toLowerCase().includes(q);
+            const inBody = plainText.toLowerCase().includes(q);
+
+            if (inTitle || inCat || inBody) {
+              const snippet = buildSearchSnippet(plainText, state.searchQuery);
+              results.push({ note, notebook: nb, catName, snippetHtml: snippet });
+            }
+          }
+        });
+      });
+
+      // 依最後更新時間由新到舊排序
+      results.sort((a, b) => new Date(b.note.updatedAt) - new Date(a.note.updatedAt));
+      return results;
+    }
+
+    // 渲染第三層：筆記卡片網格
+    function renderNotesList() {
+      const grid = document.getElementById('notesGrid');
+      const emptyEl = document.getElementById('emptyState');
+      const countBadge = document.getElementById('notesCountBadge');
+      const heading = document.getElementById('notesListHeading');
+      const statusText = document.getElementById('searchStatusText');
+
+      const items = getFilteredNotes();
+      countBadge.textContent = `${items.length} 篇`;
+
+      if (state.searchQuery) {
+        heading.textContent = `搜尋結果`;
+        statusText.textContent = `找到 ${items.length} 篇符合「${state.searchQuery}」的筆記`;
+        statusText.classList.remove('hidden');
+      } else {
+        const nb = getActiveNotebook();
+        const cat = nb && state.activeCategoryId !== 'ALL'
+          ? nb.categories.find(c => c.id === state.activeCategoryId)
+          : null;
+        heading.textContent = cat ? cat.name : (nb ? `${nb.name}・全部筆記` : '筆記清單');
+        statusText.classList.add('hidden');
+      }
+
+      grid.innerHTML = '';
+
+      if (items.length === 0) {
+        emptyEl.classList.remove('hidden');
+        document.getElementById('emptyStateTitle').textContent = state.searchQuery
+          ? '找不到符合關鍵字的筆記'
+          : '這個分類目前還沒有筆記';
+        document.getElementById('emptyStateDesc').textContent = state.searchQuery
+          ? '試試看切換搜尋範圍為「全部筆記本」，或更換其他關鍵字。'
+          : '點擊右上角的「＋ 新增筆記」，開始記錄你的重點吧！';
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+
+      items.forEach(({ note, notebook, catName, snippetHtml }) => {
+        const card = document.createElement('div');
+        card.className = 'theme-card rounded-2xl p-5 flex flex-col justify-between gap-3 cursor-pointer hover:shadow-md transition-all group';
+        card.onclick = () => openReadView(notebook.id, note.id);
+
+        const titleHtml = state.searchQuery
+          ? highlightKeyword(escapeHtml(note.title), state.searchQuery)
+          : escapeHtml(note.title);
+
+        const badgePrefix = (state.searchQuery && state.searchScope === 'all')
+          ? `<span class="opacity-75">${escapeHtml(notebook.name)} / </span>`
+          : '';
+
+        card.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full truncate" style="background-color: var(--accent-soft); color: var(--accent);">
+                ${badgePrefix}${escapeHtml(catName)}
+              </span>
+              <div class="flex items-center gap-1 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+                <button onclick="event.stopPropagation(); openEditor('${note.id}', '${notebook.id}')" class="w-7 h-7 rounded-full theme-soft-btn flex items-center justify-center text-xs" title="編輯筆記">✏️</button>
+                <button onclick="event.stopPropagation(); deleteNote('${notebook.id}', '${note.id}')" class="w-7 h-7 rounded-full theme-soft-btn flex items-center justify-center text-xs" title="刪除筆記">🗑️</button>
+              </div>
+            </div>
+            <h3 class="text-base font-bold leading-snug line-clamp-2">${titleHtml}</h3>
+            <p class="text-xs sm:text-sm theme-muted leading-relaxed line-clamp-3">${snippetHtml || '（尚無內容）'}</p>
+          </div>
+          <div class="pt-2 border-t theme-border flex items-center justify-between text-xs theme-muted">
+            <span>🕒 ${formatDate(note.updatedAt)}</span>
+            <span class="font-medium group-hover:underline" style="color: var(--accent);">閱讀筆記 →</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    /* ========================================================================
+       6. 筆記閱讀模式（含自動目錄 TOC 與關鍵字高亮）
+       ======================================================================== */
+    function openReadView(notebookId, noteId) {
+      state.activeNotebookId = notebookId;
+      state.activeNoteId = noteId;
+
+      const nb = db.notebooks.find(n => n.id === notebookId);
+      const note = nb ? nb.notes.find(n => n.id === noteId) : null;
+      if (!note) return;
+
+      const cat = nb.categories.find(c => c.id === note.categoryId);
+
+      document.getElementById('readBreadcrumb').innerHTML = `
+        <span>📖 ${escapeHtml(nb.name)}</span>
+        <span>›</span>
+        <span style="color: var(--accent);">${escapeHtml(cat ? cat.name : '未分類')}</span>
+      `;
+      document.getElementById('readUpdatedAt').textContent = `最後更新：${formatDate(note.updatedAt)}`;
+      document.getElementById('readTitle').innerHTML = state.searchQuery
+        ? highlightKeyword(escapeHtml(note.title), state.searchQuery)
+        : escapeHtml(note.title);
+
+      // 渲染 Markdown 並擷取標題產生 TOC
+      const { html, headings } = renderMarkdown(note.content || '', state.searchQuery);
+      document.getElementById('readContent').innerHTML = html;
+
+      // 生成本篇目錄
+      const tocBox = document.getElementById('readTocBox');
+      const tocList = document.getElementById('readTocList');
+      tocList.innerHTML = '';
+      if (headings.length > 0) {
+        headings.forEach(h => {
+          const li = document.createElement('li');
+          li.style.paddingLeft = `${(h.level - 1) * 14}px`;
+          li.innerHTML = `<a href="#${h.id}" class="hover:underline" style="color: var(--accent);">• ${escapeHtml(h.text)}</a>`;
+          tocList.appendChild(li);
+        });
+        tocBox.classList.remove('hidden');
+      } else {
+        tocBox.classList.add('hidden');
+      }
+
+      // 更新上一篇 / 下一篇按鈕狀態
+      const siblings = nb.notes.filter(n => n.categoryId === note.categoryId);
+      const idx = siblings.findIndex(n => n.id === note.id);
+      document.getElementById('prevNoteBtn').disabled = idx <= 0;
+      document.getElementById('nextNoteBtn').disabled = idx < 0 || idx >= siblings.length - 1;
+
+      showView('readView');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateSiblingNote(delta) {
+      const nb = getActiveNotebook();
+      if (!nb) return;
+      const current = nb.notes.find(n => n.id === state.activeNoteId);
+      if (!current) return;
+      const siblings = nb.notes.filter(n => n.categoryId === current.categoryId);
+      const idx = siblings.findIndex(n => n.id === current.id);
+      const target = siblings[idx + delta];
+      if (target) {
+        openReadView(nb.id, target.id);
+      }
+    }
+
+    function backToList() {
+      state.activeNoteId = null;
+      showView('listView');
+      renderAll();
+    }
+
+    function showView(viewId) {
+      ['listView', 'readView', 'editView'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      });
+    }
+
+    /* ========================================================================
+       7. 筆記編輯 / 新增模式
+       ======================================================================== */
+    function openEditor(noteId = null, notebookId = null) {
+      if (db.notebooks.length === 0) {
+        showToast('請先建立至少一本筆記本！', 'error');
+        return;
+      }
+
+      const targetNbId = notebookId || state.activeNotebookId || db.notebooks[0].id;
+      const nb = db.notebooks.find(n => n.id === targetNbId) || db.notebooks[0];
+
+      if (nb.categories.length === 0) {
+        nb.categories.push({ id: 'cat_' + Date.now(), name: '一般筆記' });
+        saveDb(false);
+      }
+
+      state.editingNoteId = noteId;
+
+      // 填入筆記本下拉選單
+      const nbSelect = document.getElementById('editNotebookSelect');
+      nbSelect.innerHTML = db.notebooks.map(n => `<option value="${n.id}">${escapeHtml(n.name)}</option>`).join('');
+      nbSelect.value = nb.id;
+
+      let note = null;
+      if (noteId) {
+        note = nb.notes.find(n => n.id === noteId);
+      }
+
+      populateEditCategorySelect(note ? note.categoryId : (state.activeCategoryId !== 'ALL' ? state.activeCategoryId : null));
+
+      document.getElementById('editTitle').value = note ? note.title : '';
+      document.getElementById('editContent').value = note ? note.content : '';
+
+      switchEditorTab('write');
+      showView('editView');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function populateEditCategorySelect(preferredCatId = null) {
+      const nbId = document.getElementById('editNotebookSelect').value;
+      const nb = db.notebooks.find(n => n.id === nbId);
+      const catSelect = document.getElementById('editCategorySelect');
+      if (!nb) return;
+
+      if (nb.categories.length === 0) {
+        nb.categories.push({ id: 'cat_' + Date.now(), name: '一般筆記' });
+      }
+
+      catSelect.innerHTML = nb.categories.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+      if (preferredCatId && nb.categories.some(c => c.id === preferredCatId)) {
+        catSelect.value = preferredCatId;
+      }
+    }
+
+    function switchEditorTab(mode) {
+      const isWrite = mode === 'write';
+      document.getElementById('editContent').classList.toggle('hidden', !isWrite);
+      document.getElementById('mdToolbar').classList.toggle('hidden', !isWrite);
+      document.getElementById('editPreviewBox').classList.toggle('hidden', isWrite);
+
+      const editBtn = document.getElementById('tabEditBtn');
+      const prevBtn = document.getElementById('tabPreviewBtn');
+      editBtn.className = isWrite ? 'px-3.5 py-1 rounded-full theme-accent-btn' : 'px-3.5 py-1 rounded-full';
+      prevBtn.className = !isWrite ? 'px-3.5 py-1 rounded-full theme-accent-btn' : 'px-3.5 py-1 rounded-full';
+
+      if (!isWrite) {
+        const { html } = renderMarkdown(document.getElementById('editContent').value || '（尚無內容）');
+        document.getElementById('editPreviewBox').innerHTML = html;
+      }
+    }
+
+    function insertMd(prefix, suffix) {
+      const ta = document.getElementById('editContent');
+      const start = ta.selectionStart;
+      const end = ta.selectionEnd;
+      const selected = ta.value.substring(start, end);
+      const replacement = prefix + (selected || '文字') + suffix;
+      ta.value = ta.value.substring(0, start) + replacement + ta.value.substring(end);
+      ta.focus();
+      ta.selectionStart = start + prefix.length;
+      ta.selectionEnd = start + prefix.length + (selected || '文字').length;
+    }
+
+    function insertTableTemplate() {
+      const tpl = `\n| 項目 | 說明 | 備註 |\n| :--- | :--- | :--- |\n| 內容一 | 重點整理 |  |\n| 內容二 | 重點整理 |  |\n`;
+      insertMd(tpl, '');
+    }
+
+    function saveNoteFromEditor() {
+      const title = document.getElementById('editTitle').value.trim();
+      const content = document.getElementById('editContent').value;
+      const targetNbId = document.getElementById('editNotebookSelect').value;
+      const targetCatId = document.getElementById('editCategorySelect').value;
+
+      if (!title) {
+        showToast('請輸入筆記標題！', 'error');
+        document.getElementById('editTitle').focus();
+        return;
+      }
+
+      const targetNb = db.notebooks.find(n => n.id === targetNbId);
+      if (!targetNb) return;
+
+      const now = new Date().toISOString();
+      let savedNoteId = state.editingNoteId;
+
+      if (state.editingNoteId) {
+        // 尋找舊筆記位置（可能跨筆記本搬移）
+        let oldNb = null;
+        let oldIdx = -1;
+        for (const nb of db.notebooks) {
+          const idx = nb.notes.findIndex(n => n.id === state.editingNoteId);
+          if (idx !== -1) {
+            oldNb = nb;
+            oldIdx = idx;
+            break;
+          }
+        }
+        const updatedNote = {
+          id: state.editingNoteId,
+          categoryId: targetCatId,
+          title,
+          content,
+          updatedAt: now
+        };
+        if (oldNb && oldNb.id === targetNb.id) {
+          oldNb.notes[oldIdx] = updatedNote;
+        } else {
+          if (oldNb && oldIdx !== -1) oldNb.notes.splice(oldIdx, 1);
+          targetNb.notes.unshift(updatedNote);
+        }
+      } else {
+        savedNoteId = 'note_' + Date.now();
+        targetNb.notes.unshift({
+          id: savedNoteId,
+          categoryId: targetCatId,
+          title,
+          content,
+          updatedAt: now
+        });
+      }
+
+      saveDb(true);
+      showToast('筆記已儲存！', 'success');
+      openReadView(targetNb.id, savedNoteId);
+    }
+
+    function cancelEditor() {
+      if (state.activeNoteId) {
+        openReadView(state.activeNotebookId, state.activeNoteId);
+      } else {
+        backToList();
+      }
+    }
+
+    async function deleteNote(notebookId, noteId) {
+      const ok = await askConfirm('刪除筆記', '確定要刪除這篇筆記嗎？刪除後將無法復原。');
+      if (!ok) return;
+
+      const nb = db.notebooks.find(n => n.id === notebookId);
+      if (!nb) return;
+      nb.notes = nb.notes.filter(n => n.id !== noteId);
+      saveDb(true);
+      showToast('已刪除筆記', 'info');
+      renderAll();
+    }
+
+    /* ========================================================================
+       8. 第一層（筆記本）與第二層（分類）管理彈窗
+       ======================================================================== */
+    function openSiteInfoModal() {
+      document.getElementById('genericModalTitle').textContent = '修改網站標題與副標題';
+      document.getElementById('genericModalBody').innerHTML = `
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold theme-muted mb-1">網站主標題</label>
+            <input id="inputSiteTitle" type="text" value="${escapeHtml(db.siteTitle)}" class="w-full theme-soft rounded-xl px-3.5 py-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold theme-muted mb-1">網站副標題</label>
+            <input id="inputSiteSubtitle" type="text" value="${escapeHtml(db.siteSubtitle)}" class="w-full theme-soft rounded-xl px-3.5 py-2 text-sm">
+          </div>
+          <div class="flex justify-end pt-2">
+            <button onclick="saveSiteInfo()" class="theme-accent-btn px-4 py-2 rounded-full text-sm font-semibold">💾 儲存變更</button>
+          </div>
+        </div>
+      `;
+      openModal('genericModal');
+    }
+
+    function saveSiteInfo() {
+      const t = document.getElementById('inputSiteTitle').value.trim();
+      const s = document.getElementById('inputSiteSubtitle').value.trim();
+      if (!t) {
+        showToast('主標題不可為空', 'error');
+        return;
+      }
+      db.siteTitle = t;
+      db.siteSubtitle = s;
+      saveDb(true);
+      closeModal('genericModal');
+      renderAll();
+      showToast('網站標題已更新', 'success');
+    }
+
+    function openAddNotebookModal() {
+      document.getElementById('genericModalTitle').textContent = '新增第一層・筆記本';
+      document.getElementById('genericModalBody').innerHTML = `
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold theme-muted mb-1">筆記本名稱（例如：教甄-資訊專業、備課筆記）</label>
+            <input id="newNbName" type="text" placeholder="輸入筆記本名稱..." class="w-full theme-soft rounded-xl px-3.5 py-2 text-sm">
+          </div>
+          <div class="flex justify-end pt-2">
+            <button onclick="confirmAddNotebook()" class="theme-accent-btn px-4 py-2 rounded-full text-sm font-semibold">＋ 建立筆記本</button>
+          </div>
+        </div>
+      `;
+      openModal('genericModal');
+      setTimeout(() => document.getElementById('newNbName')?.focus(), 50);
+    }
+
+    function confirmAddNotebook() {
+      const name = document.getElementById('newNbName').value.trim();
+      if (!name) return showToast('請輸入筆記本名稱', 'error');
+
+      const newNb = {
+        id: 'nb_' + Date.now(),
+        name,
+        categories: [{ id: 'cat_' + Date.now(), name: '一般分類' }],
+        notes: []
+      };
+      db.notebooks.push(newNb);
+      state.activeNotebookId = newNb.id;
+      state.activeCategoryId = 'ALL';
+      saveDb(true);
+      closeModal('genericModal');
+      renderAll();
+      showToast(`已建立筆記本「${name}」`, 'success');
+    }
+
+    function openNotebookManagerModal() {
+      document.getElementById('genericModalTitle').textContent = '管理第一層・筆記本';
+      const body = document.getElementById('genericModalBody');
+      body.innerHTML = db.notebooks.map((nb, idx) => `
+        <div class="flex items-center gap-2 theme-soft rounded-xl p-2.5">
+          <input type="text" value="${escapeHtml(nb.name)}" onchange="renameNotebook('${nb.id}', this.value)" class="flex-1 bg-transparent text-sm font-medium focus:outline-none px-1">
+          <button onclick="deleteNotebook('${nb.id}')" class="px-2.5 py-1 rounded-lg text-xs font-medium text-red-600 hover:bg-red-500/10" title="刪除此筆記本">刪除</button>
+        </div>
+      `).join('') + `<p class="text-xs theme-muted">提示：直接修改名稱並點擊空白處即自動儲存。</p>`;
+      openModal('genericModal');
+    }
+
+    function renameNotebook(nbId, newName) {
+      const name = newName.trim();
+      if (!name) return;
+      const nb = db.notebooks.find(n => n.id === nbId);
+      if (nb) {
+        nb.name = name;
+        saveDb(true);
+        renderAll();
+      }
+    }
+
+    async function deleteNotebook(nbId) {
+      if (db.notebooks.length <= 1) {
+        showToast('至少需保留一本筆記本！', 'error');
+        return;
+      }
+      const nb = db.notebooks.find(n => n.id === nbId);
+      const ok = await askConfirm('刪除筆記本', `確定要刪除「${nb.name}」及其底下所有的 ${nb.notes.length} 篇筆記嗎？`);
+      if (!ok) return;
+
+      db.notebooks = db.notebooks.filter(n => n.id !== nbId);
+      saveDb(true);
+      closeModal('genericModal');
+      renderAll();
+      showToast('已刪除筆記本', 'info');
+    }
+
+    function openAddCategoryModal() {
+      const nb = getActiveNotebook();
+      if (!nb) return;
+      document.getElementById('genericModalTitle').textContent = `新增分類（${nb.name}）`;
+      document.getElementById('genericModalBody').innerHTML = `
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold theme-muted mb-1">分類名稱（例如：計算機概論、教育法規）</label>
+            <input id="newCatName" type="text" placeholder="輸入分類名稱..." class="w-full theme-soft rounded-xl px-3.5 py-2 text-sm">
+          </div>
+          <div class="flex justify-end pt-2">
+            <button onclick="confirmAddCategory()" class="theme-accent-btn px-4 py-2 rounded-full text-sm font-semibold">＋ 新增分類</button>
+          </div>
+        </div>
+      `;
+      openModal('genericModal');
+      setTimeout(() => document.getElementById('newCatName')?.focus(), 50);
+    }
+
+    function confirmAddCategory() {
+      const nb = getActiveNotebook();
+      const name = document.getElementById('newCatName').value.trim();
+      if (!nb || !name) return showToast('請輸入分類名稱', 'error');
+
+      const newCat = { id: 'cat_' + Date.now(), name };
+      nb.categories.push(newCat);
+      state.activeCategoryId = newCat.id;
+      saveDb(true);
+      closeModal('genericModal');
+      renderAll();
+      showToast(`已新增分類「${name}」`, 'success');
+    }
+
+    function openCategoryManagerModal() {
+      const nb = getActiveNotebook();
+      if (!nb) return;
+      document.getElementById('genericModalTitle').textContent = `管理分類（${nb.name}）`;
+      const body = document.getElementById('genericModalBody');
+
+      if (nb.categories.length === 0) {
+        body.innerHTML = `<p class="text-sm theme-muted">目前尚無分類。</p>`;
+      } else {
+        body.innerHTML = nb.categories.map((cat, idx) => `
+          <div class="flex items-center gap-1.5 theme-soft rounded-xl p-2.5">
+            <input type="text" value="${escapeHtml(cat.name)}" onchange="renameCategory('${cat.id}', this.value)" class="flex-1 bg-transparent text-sm font-medium focus:outline-none px-1">
+            <button onclick="moveCategory(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded text-xs theme-soft-btn disabled:opacity-30" title="上移">↑</button>
+            <button onclick="moveCategory(${idx}, 1)" ${idx === nb.categories.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded text-xs theme-soft-btn disabled:opacity-30" title="下移">↓</button>
+            <button onclick="deleteCategory('${cat.id}')" class="px-2 py-1 rounded text-xs text-red-600 hover:bg-red-500/10" title="刪除">刪除</button>
+          </div>
+        `).join('') + `<p class="text-xs theme-muted">提示：修改名稱後點擊空白處即自動儲存。</p>`;
+      }
+      openModal('genericModal');
+    }
+
+    function renameCategory(catId, newName) {
+      const nb = getActiveNotebook();
+      const name = newName.trim();
+      if (!nb || !name) return;
+      const cat = nb.categories.find(c => c.id === catId);
+      if (cat) {
+        cat.name = name;
+        saveDb(true);
+        renderAll();
+      }
+    }
+
+    function moveCategory(idx, delta) {
+      const nb = getActiveNotebook();
+      if (!nb) return;
+      const target = idx + delta;
+      if (target < 0 || target >= nb.categories.length) return;
+      const temp = nb.categories[idx];
+      nb.categories[idx] = nb.categories[target];
+      nb.categories[target] = temp;
+      saveDb(true);
+      renderAll();
+      openCategoryManagerModal();
+    }
+
+    async function deleteCategory(catId) {
+      const nb = getActiveNotebook();
+      if (!nb) return;
+      const cat = nb.categories.find(c => c.id === catId);
+      const count = nb.notes.filter(n => n.categoryId === catId).length;
+      const ok = await askConfirm(
+        '刪除分類',
+        count > 0
+          ? `分類「${cat.name}」底下還有 ${count} 篇筆記，刪除分類後這些筆記會歸類為「未分類」，確定刪除嗎？`
+          : `確定要刪除分類「${cat.name}」嗎？`
+      );
+      if (!ok) return;
+
+      nb.categories = nb.categories.filter(c => c.id !== catId);
+      if (state.activeCategoryId === catId) state.activeCategoryId = 'ALL';
+      saveDb(true);
+      renderAll();
+      openCategoryManagerModal();
+    }
+
+    /* ========================================================================
+       9. 方案 3：Google 試算表雲端同步與 JSON 本機備份
+       ======================================================================== */
+    function openCloudModal(tab = 'settings') {
+      document.getElementById('gasUrlInput').value = prefs.gasUrl || '';
+      document.getElementById('autoSyncCheckbox').checked = prefs.autoSync !== false;
+      updateCloudSyncInfoText();
+      switchCloudTab(tab);
+      openModal('cloudModal');
+    }
+
+    function switchCloudTab(tab) {
+      const tabs = ['settings', 'gas', 'backup'];
+      tabs.forEach(t => {
+        const panel = document.getElementById('cloudPanel' + t.charAt(0).toUpperCase() + t.slice(1));
+        const btn = document.getElementById('cloudTab' + t.charAt(0).toUpperCase() + t.slice(1));
+        const active = t === tab;
+        panel.classList.toggle('hidden', !active);
+        btn.style.borderColor = active ? 'var(--accent)' : 'transparent';
+        btn.style.color = active ? 'var(--accent)' : 'var(--text-muted)';
+      });
+    }
+
+    function saveCloudSettings() {
+      const url = document.getElementById('gasUrlInput').value.trim();
+      prefs.gasUrl = url;
+      prefs.autoSync = document.getElementById('autoSyncCheckbox').checked;
+      savePrefs();
+      updateSyncStatusDot(url ? 'connected' : 'idle');
+      showToast('雲端同步設定已儲存', 'success');
+    }
+
+    function updateSyncStatusDot(status) {
+      state.syncStatus = status;
+      const dot = document.getElementById('syncDot');
+      dot.className = 'w-2.5 h-2.5 rounded-full inline-block';
+      if (status === 'connected') dot.classList.add('bg-emerald-500');
+      else if (status === 'syncing') dot.classList.add('bg-amber-400', 'animate-pulse');
+      else if (status === 'error') dot.classList.add('bg-red-500');
+      else dot.classList.add('bg-gray-400');
+    }
+
+    function updateCloudSyncInfoText() {
+      const el = document.getElementById('cloudLastSyncInfo');
+      el.textContent = prefs.lastSyncAt
+        ? `上次同步時間：${formatDate(prefs.lastSyncAt)}`
+        : '尚未執行過雲端同步';
+    }
+
+    // 上傳至 Google 試算表 (POST text/plain 避免 CORS preflight)
+    async function syncToCloud(showSuccessToast = true) {
+      const url = document.getElementById('gasUrlInput')?.value.trim() || prefs.gasUrl;
+      if (!url) {
+        if (showSuccessToast) showToast('請先輸入 Google Apps Script 網址', 'error');
+        return;
+      }
+
+      updateSyncStatusDot('syncing');
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(db)
+        });
+        const data = await res.json();
+        if (data.status === 'ok') {
+          prefs.lastSyncAt = new Date().toISOString();
+          savePrefs();
+          updateSyncStatusDot('connected');
+          updateCloudSyncInfoText();
+          if (showSuccessToast) showToast('已成功備份至 Google 試算表！', 'success');
+        } else {
+          throw new Error(data.message || '寫入失敗');
+        }
+      } catch (err) {
+        console.error('雲端同步失敗:', err);
+        updateSyncStatusDot('error');
+        showToast('雲端同步失敗，請檢查網址與部署權限', 'error');
+      }
+    }
+
+    // 測試連線 (GET)
+    async function testCloudConnection() {
+      const url = document.getElementById('gasUrlInput').value.trim();
+      if (!url) return showToast('請先貼上 Web App 網址', 'error');
+
+      updateSyncStatusDot('syncing');
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.status === 'empty' || Array.isArray(data.notebooks)) {
+          updateSyncStatusDot('connected');
+          showToast('連線成功！Google 試算表可正常存取', 'success');
+        } else {
+          throw new Error('回傳格式異常');
+        }
+      } catch (err) {
+        updateSyncStatusDot('error');
+        showToast('連線失敗，請確認已部署為「所有人」可存取', 'error');
+      }
+    }
+
+    async function confirmLoadFromCloud() {
+      const url = document.getElementById('gasUrlInput').value.trim() || prefs.gasUrl;
+      if (!url) return showToast('請先輸入 Google Apps Script 網址', 'error');
+
+      const ok = await askConfirm('從雲端載入', '這將會用 Google 試算表中的資料覆蓋目前的本機筆記，確定繼續嗎？');
+      if (!ok) return;
+
+      updateSyncStatusDot('syncing');
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.status === 'empty') {
+          updateSyncStatusDot('connected');
+          showToast('雲端試算表目前是空的，請先按「立即備份到雲端」', 'info');
+          return;
+        }
+        if (Array.isArray(data.notebooks)) {
+          db = data;
+          saveDb(false);
+          prefs.lastSyncAt = new Date().toISOString();
+          savePrefs();
+          updateSyncStatusDot('connected');
+          updateCloudSyncInfoText();
+          closeModal('cloudModal');
+          backToList();
+          showToast('已從雲端成功載入最新筆記！', 'success');
+        } else {
+          throw new Error('資料格式不符');
+        }
+      } catch (err) {
+        updateSyncStatusDot('error');
+        showToast('載入失敗，請檢查網址與網路狀態', 'error');
+      }
+    }
+
+    // 一鍵複製 GAS 程式碼（使用 execCommand 確保 iFrame 相容）
+    function copyGasCode() {
+      const textarea = document.createElement('textarea');
+      textarea.value = GAS_SCRIPT_CODE;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製 GAS 程式碼！', 'success');
+      } catch (e) {
+        showToast('複製失敗，請手動選取複製', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // 匯出本機 JSON
+    function exportJsonBackup() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `護眼筆記備份_${dateStr}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已下載 JSON 備份檔', 'success');
+    }
+
+    // 匯入本機 JSON
+    function importJsonBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed.notebooks)) throw new Error('無效格式');
+          const ok = await askConfirm('匯入備份檔', `確定要匯入「${file.name}」並覆蓋目前資料嗎？`);
+          if (!ok) return;
+          db = parsed;
+          saveDb(true);
+          closeModal('cloudModal');
+          backToList();
+          showToast('備份檔匯入成功！', 'success');
+        } catch (err) {
+          showToast('檔案格式錯誤，請選擇正確的 JSON 備份檔', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    /* ========================================================================
+       10. 自製輕量級 Markdown 解析器（含目錄擷取與安全跳脫）
+       ======================================================================== */
+    function renderMarkdown(md, highlightQuery = '') {
+      const headings = [];
+      let headingIdx = 0;
+
+      // 先保護程式碼區塊
+      const codeBlocks = [];
+      let text = md.replace(/```([\s\S]*?)```/g, (_, code) => {
+        const token = `__CODEBLOCK_${codeBlocks.length}__`;
+        codeBlocks.push(`<pre><code>${escapeHtml(code.trim())}</code></pre>`);
+        return token;
+      });
+
+      const lines = text.split(/\r?\n/);
+      let htmlParts = [];
+      let inUl = false;
+      let inOl = false;
+      let inTable = false;
+      let tableRows = [];
+
+      function closeLists() {
+        if (inUl) { htmlParts.push('</ul>'); inUl = false; }
+        if (inOl) { htmlParts.push('</ol>'); inOl = false; }
+      }
+
+      function flushTable() {
+        if (!inTable) return;
+        let tHtml = '<table><thead><tr>';
+        const headers = tableRows[0];
+        headers.forEach(h => { tHtml += `<th>${parseInline(h, highlightQuery)}</th>`; });
+        tHtml += '</tr></thead><tbody>';
+        for (let i = 2; i < tableRows.length; i++) {
+          tHtml += '<tr>';
+          tableRows[i].forEach(cell => { tHtml += `<td>${parseInline(cell, highlightQuery)}</td>`; });
+          tHtml += '</tr>';
+        }
+        tHtml += '</tbody></table>';
+        htmlParts.push(tHtml);
+        inTable = false;
+        tableRows = [];
+      }
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const trimmed = line.trim();
+
+        // 程式碼區塊佔位符
+        if (/^__CODEBLOCK_\d+__$/.test(trimmed)) {
+          closeLists();
+          flushTable();
+          htmlParts.push(trimmed);
+          continue;
+        }
+
+        // 表格偵測
+        if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
+          closeLists();
+          const cells = trimmed.slice(1, -1).split('|').map(c => c.trim());
+          tableRows.push(cells);
+          inTable = true;
+          continue;
+        } else if (inTable) {
+          flushTable();
+        }
+
+        // 空行
+        if (!trimmed) {
+          closeLists();
+          continue;
+        }
+
+        // 分隔線
+        if (/^(-{3,}|\*{3,})$/.test(trimmed)) {
+          closeLists();
+          htmlParts.push('<hr>');
+          continue;
+        }
+
+        // 標題 H1~H3
+        const hMatch = trimmed.match(/^(#{1,3})\s+(.+)$/);
+        if (hMatch) {
+          closeLists();
+          const level = hMatch[1].length;
+          const rawTitle = hMatch[2].trim();
+          const id = `sec-${++headingIdx}`;
+          headings.push({ id, level, text: rawTitle.replace(/\*\*/g, '') });
+          htmlParts.push(`<h${level} id="${id}">${parseInline(rawTitle, highlightQuery)}</h${level}>`);
+          continue;
+        }
+
+        // 引言區塊
+        if (trimmed.startsWith('> ')) {
+          closeLists();
+          htmlParts.push(`<blockquote>${parseInline(trimmed.slice(2), highlightQuery)}</blockquote>`);
+          continue;
+        }
+
+        // 無序清單
+        if (/^[-*•]\s+/.test(trimmed)) {
+          if (inOl) { htmlParts.push('</ol>'); inOl = false; }
+          if (!inUl) { htmlParts.push('<ul>'); inUl = true; }
+          htmlParts.push(`<li>${parseInline(trimmed.replace(/^[-*•]\s+/, ''), highlightQuery)}</li>`);
+          continue;
+        }
+
+        // 有序清單
+        if (/^\d+\.\s+/.test(trimmed)) {
+          if (inUl) { htmlParts.push('</ul>'); inUl = false; }
+          if (!inOl) { htmlParts.push('<ol>'); inOl = true; }
+          htmlParts.push(`<li>${parseInline(trimmed.replace(/^\d+\.\s+/, ''), highlightQuery)}</li>`);
+          continue;
+        }
+
+        // 一般段落
+        closeLists();
+        htmlParts.push(`<p>${parseInline(line, highlightQuery)}</p>`);
+      }
+
+      closeLists();
+      flushTable();
+
+      let finalHtml = htmlParts.join('\n');
+      codeBlocks.forEach((block, idx) => {
+        finalHtml = finalHtml.replace(`__CODEBLOCK_${idx}__`, block);
+      });
+
+      return { html: finalHtml, headings };
+    }
+
+    function parseInline(text, highlightQuery = '') {
+      let s = escapeHtml(text);
+      // 行內程式碼
+      s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+      // 粗體
+      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      // 斜體
+      s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      // 超連結
+      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+      // 搜尋關鍵字高亮（避開 HTML 標籤屬性）
+      if (highlightQuery) {
+        s = highlightHtmlText(s, highlightQuery);
+      }
+      return s;
+    }
+
+    /* ========================================================================
+       11. 工具函式（防 XSS、摘要擷取、彈窗、Toast）
+       ======================================================================== */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function stripMarkdown(md) {
+      return String(md || '')
+        .replace(/```[\s\S]*?```/g, ' ')
+        .replace(/[#>*_`|\[\]]/g, ' ')
+        .replace(/\(https?:\/\/[^\s)]+\)/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function buildSearchSnippet(plainText, query) {
+      const idx = plainText.toLowerCase().indexOf(query.toLowerCase());
+      if (idx === -1) {
+        return escapeHtml(plainText.slice(0, 85)) + (plainText.length > 85 ? '...' : '');
+      }
+      const start = Math.max(0, idx - 25);
+      const end = Math.min(plainText.length, idx + query.length + 55);
+      const prefix = start > 0 ? '...' : '';
+      const suffix = end < plainText.length ? '...' : '';
+      return prefix + highlightKeyword(escapeHtml(plainText.slice(start, end)), query) + suffix;
+    }
+
+    function highlightKeyword(escapedText, query) {
+      if (!query) return escapedText;
+      const safeQ = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${safeQ})`, 'gi');
+      return escapedText.replace(regex, '<mark class="search-hl">$1</mark>');
+    }
+
+    function highlightHtmlText(html, query) {
+      const safeQ = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${safeQ})`, 'gi');
+      // 僅替換標籤外的文字節點
+      return html.replace(/(<[^>]+>)|([^<]+)/g, (match, tag, text) => {
+        if (tag) return tag;
+        return text.replace(regex, '<mark class="search-hl">$1</mark>');
+      });
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function askConfirm(title, message) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      openModal('confirmModal');
+      return new Promise(resolve => {
+        confirmResolver = resolve;
+      });
+    }
+
+    function closeConfirm(result) {
+      closeModal('confirmModal');
+      if (confirmResolver) {
+        confirmResolver(result);
+        confirmResolver = null;
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const bg = type === 'success' ? '#0E6E61' : type === 'error' ? '#C53030' : '#334155';
+      el.className = 'px-4 py-2.5 rounded-2xl text-white text-sm font-medium shadow-lg transition-all duration-300 translate-y-2 opacity-0';
+      el.style.backgroundColor = bg;
+      el.textContent = message;
+      container.appendChild(el);
+
+      requestAnimationFrame(() => {
+        el.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    // 啟動應用程式
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
